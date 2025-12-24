@@ -134,10 +134,10 @@ pkgname=(
   "${pkgbase}-gcc"
   "${pkgbase}-gcc-fortran"
 )
-pkgver=R2025b+25.2.0.2998904
+pkgver=R2025b+25.2.0.3055257
 _release="${pkgver%+*}"
 _version="${pkgver##*+}"
-pkgrel=4
+pkgrel=1
 epoch=1
 pkgdesc="A high-level language for numerical computation and visualization"
 arch=('x86_64')
@@ -145,7 +145,7 @@ url="https://www.mathworks.com/products/matlab.html"
 license=('custom:MATLAB EULA')
 makedepends=(
   'gendesk'
-  'gnutls3.8.9'
+  'gnutls'
   'inotify-tools'
   'matlab-mpm'
   # 'patchelf'
@@ -276,7 +276,7 @@ build() {
         -i "{}" +
 
   echo "  -> Downgrading GnuTLS version..."
-  find "/usr/lib/gnutls3.8.9" -maxdepth 1 -type f,l -name 'lib*.so*' -exec \
+  find "/usr/bin" -maxdepth 1 -type f,l -name 'libgnutls.so*' -exec \
     ln -vsf {} bin/glnxa64/ \;
 }
 
